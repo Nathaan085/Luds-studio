@@ -1,290 +1,57 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f7b5ca">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="LUD'S STUDIO">
-<link rel="manifest" href="manifest.webmanifest">
-<title>LUD'S STUDIO — Brow Design Game</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f6b2c8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="LUD'S STUDIO">
+<link rel="manifest" href="manifest.webmanifest"><title>LUD'S STUDIO — Brow Design</title>
 <style>
-:root{--pink:#f5a9c2;--pink2:#ffd9e5;--rose:#d85f8b;--deep:#71334e;--cream:#fff7f4;--gold:#e7b64f;--shadow:0 5px 0 #d77c9e}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fbe4eb;color:var(--deep);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overscroll-behavior:none}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:pan-y}
-button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
-.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:linear-gradient(180deg,#f8c3d3,#fff0f3 65%,#f8d0dc);overflow:hidden;position:relative}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px;gap:8px}
-.brand{font-family:Georgia,serif;font-weight:900;font-size:clamp(22px,6vw,32px);letter-spacing:-1px;color:#a43d68;text-shadow:1px 2px #fff}
-.brand small{display:block;font:700 9px system-ui;letter-spacing:2px;text-align:center;color:#8b4c63}
-.pill{background:#fff0f5;border:2px solid #e58eae;border-radius:16px;padding:7px 11px;box-shadow:0 3px 0 #d77c9e;font-size:12px;font-weight:800;text-align:center;min-width:82px}
-.pill strong{display:block;font-size:20px;line-height:1.1}
-.screen{padding:8px 14px 22px}
-.hidden{display:none!important}
-.panel{background:rgba(255,248,250,.92);border:2px solid #e99ab5;border-radius:20px;box-shadow:var(--shadow);padding:14px;margin:10px 0}
-.hero{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center}
-.avatar{width:112px;height:142px;object-fit:cover;object-position:center 28%;border-radius:18px;border:3px solid white;image-rendering:pixelated;box-shadow:0 3px 0 #c66c8e;background:#d88aa7}
-h1,h2,p{margin:0 0 8px}h1{font:900 25px Georgia,serif;color:#9d3f66}h2{font-size:18px}
-p{font-size:13px;line-height:1.45}
-.primary,.secondary{border-radius:16px;padding:13px 18px;font-weight:900;width:100%;box-shadow:0 4px 0 #b94f78}
-.primary{background:linear-gradient(#f58eb2,#df5e91);color:white;font-size:17px}
-.secondary{background:#fff1f5;color:#98415f;border:1px solid #e79ab5;box-shadow:0 3px 0 #d58aa4}
-.buttons{display:grid;gap:10px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.stat{background:#fff4f7;border:1px solid #edb0c4;border-radius:13px;padding:8px;text-align:center;font-size:10px}
-.stat b{display:block;font-size:18px}
-.topline{display:grid;grid-template-columns:1fr 1fr 42px;gap:7px;align-items:center;margin-bottom:9px}
-.pause{height:44px;border-radius:14px;background:#ec83a8;color:white;font-weight:900;font-size:20px}
-.gamegrid{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:stretch}
-.refbox,.objective{background:#fff6f8;border:2px solid #e9a0b9;border-radius:14px;padding:7px;text-align:center}
-.refbox img{width:100%;height:72px;object-fit:cover;border-radius:9px;background:#dca18d}
-.facewrap{margin-top:8px;background:#f4c6d2;border:2px solid #e99ab5;border-radius:20px;overflow:hidden;position:relative}
-canvas{display:block;width:100%;height:auto;touch-action:none;image-rendering:pixelated}
-.toolrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:9px 0}
-.tool{background:#fff0f5;border:2px solid #e8a0b9;border-radius:13px;padding:7px 2px 6px;color:#77374f;font-size:11px;font-weight:900;box-shadow:0 3px 0 #d17b9b;min-width:0}
-.tool span{display:block;font-size:23px;margin-bottom:2px}
-.tool.active{background:#f48db0;color:white;border-color:#bd4e78;transform:translateY(2px);box-shadow:0 1px 0 #bd4e78}
-.bottomrow{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center}
-.precision{background:#fff4f7;border:2px solid #e8a0b9;border-radius:14px;padding:9px;font-size:11px;font-weight:900}
-.bar{height:12px;background:#efd0dc;border-radius:20px;overflow:hidden;margin-top:5px}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e96e9c,#f2b04d);transition:width .2s}
-.finish{height:55px;background:linear-gradient(#f58eb2,#db5688);color:white;border-radius:15px;font-weight:900;box-shadow:0 4px 0 #b94f78}
-.note{font-size:11px;color:#91566c;text-align:center;margin:10px 0}
-.modal{position:fixed;inset:0;background:#5b294477;display:grid;place-items:center;padding:18px;z-index:10}
-.modalcard{width:min(100%,390px);background:#fff5f8;border:3px solid #e99ab5;border-radius:22px;padding:20px;text-align:center;box-shadow:0 8px 0 #b85d7e}
-.modalcard h2{font:900 24px Georgia,serif;color:#a33f68}
-.resultnum{font-size:42px;font-weight:1000;color:#d65386}
-.clienttag{font-size:11px;background:#ffe0e9;border-radius:20px;padding:5px 10px;display:inline-block;margin-bottom:8px}
-footer{text-align:center;padding:0 12px 15px;font-size:10px;color:#9c6178}
-@media(min-width:440px){.screen{padding-left:18px;padding-right:18px}.gamegrid{grid-template-columns:1fr 120px}.refbox img{height:82px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header>
- <div class="brand">LUD'S STUDIO<small>BROW DESIGN GAME</small></div>
- <div class="pill">⭐ RECORD</div>
-</header>
-
-<section id="home" class="screen">
- <div class="panel hero">
-  <img class="avatar" src="assets/designer-pixel.jpg" alt="Designer do LUD'S STUDIO">
-  <div><span class="clienttag">SEU ESTÚDIO</span><h1>Seu talento, seu estilo.</h1><p>Atenda clientes, reproduza referências e conquiste sua melhor pontuação!</p></div>
- </div>
- <div class="panel">
-  <div class="stats">
-   <div class="stat">MELHOR PONTUAÇÃO<b id="bestHome">0</b></div>
-   <div class="stat">CLIENTES<b id="servedHome">0</b></div>
-   <div class="stat">MÉDIA<b id="avgHome">0</b></div>
-  </div>
-  <div class="buttons">
-   <button class="primary" id="play">✦ COMEÇAR ATENDIMENTO</button>
-   <button class="secondary" id="records">🏆 Ver recordes</button>
-   <button class="secondary" id="how">♡ Como jogar</button>
-  </div>
- </div>
- <p class="note">Feito para jogar na vertical • Android e iPhone</p>
+:root{--pink:#f7b5ca;--pink2:#ffe5ed;--hot:#e85f96;--wine:#74334e;--cream:#fff9f7;--line:#e99bb5;--shadow:#c76a8d;--gold:#f5c45f}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f8d9e3;color:var(--wine);font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:none}.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:linear-gradient(180deg,#f6b7cb 0%,#fbdce5 48%,#fff0f3 100%);overflow:hidden;position:relative;box-shadow:0 0 35px #a54c6b22}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 15px 9px;background:linear-gradient(180deg,#f7b3c8,#f9c8d8);border-bottom:2px solid #e993b0}.logo{font:italic 900 25px Georgia,serif;letter-spacing:-1.2px;color:#9d3d65;text-shadow:1px 2px #fff}.logo small{display:block;font:800 8px system-ui;letter-spacing:2.5px;text-align:center;color:#86425e;margin-top:1px}.top-actions{display:flex;gap:7px}.round{width:39px;height:39px;border-radius:13px;background:#ffeaf0;border:1px solid #df8daa;color:#a4496c;font-size:18px;box-shadow:0 3px 0 #ce7898}.page{padding:12px 13px 22px}.hidden{display:none!important}.card{background:linear-gradient(145deg,#fffafa,#ffeef3);border:2px solid #eaa0b8;border-radius:19px;box-shadow:0 4px 0 #d17d9d,0 8px 16px #a44e6c12}.homehero{padding:12px;display:grid;grid-template-columns:135px 1fr;gap:13px;align-items:center}.designer{width:100%;height:174px;object-fit:cover;object-position:center 18%;border-radius:14px;border:3px solid white;box-shadow:0 3px 0 #d07a9b;image-rendering:pixelated}.eyebrow-label{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#b35c7b}.homehero h1{font:900 24px/1.05 Georgia,serif;margin:5px 0;color:#9e3e66}.homehero p{font-size:12px;line-height:1.45;margin:0;color:#89536a}.mainbtn,.softbtn{border:0;border-radius:15px;padding:13px 14px;font-weight:900;width:100%;font-size:14px}.mainbtn{background:linear-gradient(#f88fb3,#df5488);color:#fff;box-shadow:0 4px 0 #b94976}.softbtn{background:#fff0f5;color:#a24a6c;border:1px solid #e8a0b8;box-shadow:0 3px 0 #d28aa4}.homebuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.homebuttons .mainbtn{grid-column:1/-1;font-size:16px}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.mini-stat{text-align:center;background:#fff4f7;border:1px solid #f0c0d0;border-radius:12px;padding:8px 3px;font-size:9px;font-weight:800;color:#a45b76}.mini-stat b{display:block;font-size:18px;color:#813a58;margin-top:2px}
+.gamehead{display:grid;grid-template-columns:1fr 1fr 42px;gap:7px;margin-bottom:9px}.hud{background:linear-gradient(#fff9fb,#ffe8ef);border:2px solid #e99bb5;border-radius:14px;box-shadow:0 3px 0 #d17b9b;padding:7px 10px;display:flex;align-items:center;gap:8px}.hud .symbol{font-size:22px}.hud small{display:block;font-size:9px;font-weight:800;color:#a55a76}.hud b{font-size:19px;line-height:1.1}.pause{border:2px solid #e18aaa;border-radius:14px;background:#f07da5;color:white;font-size:19px;box-shadow:0 3px 0 #c65d84}.scene{position:relative;border-radius:18px;overflow:hidden;border:2px solid #e89bb5;background:linear-gradient(130deg,#f7bdcf,#f9dce5);box-shadow:0 4px 0 #d17b9b}.scene-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 44px,#eaa7bd33 45px 47px),linear-gradient(90deg,#f8d3df,#fce8ed);opacity:.8}.scene-top{position:relative;display:grid;grid-template-columns:104px 1fr 112px;gap:8px;align-items:center;padding:9px}.designer-small{width:100%;height:112px;object-fit:cover;object-position:center 14%;border:2px solid #fff;border-radius:12px;image-rendering:pixelated;box-shadow:0 3px 0 #cf7999}.bubble{background:#fff8fa;border:2px solid #e8a0b8;border-radius:15px;padding:9px 8px;font:700 12px/1.3 Georgia,serif;text-align:center;box-shadow:0 3px 0 #d58aa5}.bubble:after{content:'♥';display:block;color:#e66f9b;margin-top:4px}.reference{background:#fff6f8;border:2px solid #e99db6;border-radius:13px;padding:5px;text-align:center;box-shadow:0 3px 0 #d17b9b}.reference img{display:block;width:100%;height:69px;object-fit:cover;border-radius:8px}.reference b{font-size:9px;letter-spacing:.5px}.client-stage{position:relative;padding:0 12px 10px}.client-frame{position:relative;width:100%;height:clamp(260px,45vh,390px);border-radius:16px;overflow:hidden;border:2px solid #e89ab4;background:#e6a18e;box-shadow:inset 0 0 0 4px #ffffff55}.client-img{width:100%;height:100%;object-fit:cover;object-position:center 44%;image-rendering:pixelated;display:block}.overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.goal-tag{position:absolute;left:9px;top:9px;background:#fff5f8eF;border:1px solid #e9a0b8;border-radius:10px;padding:6px 8px;font-size:9px;font-weight:900;box-shadow:0 2px 0 #d58aa5}.tooltray{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.tool{background:linear-gradient(#fff9fb,#ffdfE9);border:2px solid #e8a0b8;border-radius:13px;padding:7px 2px 6px;color:#7d3a57;box-shadow:0 3px 0 #d17b9b;min-width:0;font-size:10px;font-weight:900}.tool svg{width:28px;height:28px;display:block;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tool.active{background:linear-gradient(#f98fb2,#e35c91);border-color:#c95b83;color:#fff;transform:translateY(2px);box-shadow:0 1px 0 #b94c77}.controls{display:grid;grid-template-columns:1fr 122px;gap:8px;align-items:stretch}.accuracy{background:#fff7f9;border:2px solid #eaa2ba;border-radius:13px;padding:8px 10px;box-shadow:0 3px 0 #d17b9b}.accuracy-head{display:flex;justify-content:space-between;font-size:11px;font-weight:900}.meter{height:11px;border-radius:20px;background:#f0c9d7;margin-top:6px;overflow:hidden}.meter i{height:100%;display:block;width:0;background:linear-gradient(90deg,#e55e92,#f6bd60);border-radius:20px;transition:width .2s}.finish{border:0;border-radius:14px;background:linear-gradient(#f98eb2,#df4f87);color:#fff;font-weight:1000;font-size:14px;box-shadow:0 4px 0 #b64a75}.hint{text-align:center;font-size:10px;color:#96566f;margin:8px 0 0;min-height:14px}.records{padding:14px}.recordline{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #f0c2d1;font-size:12px}.modal{position:fixed;inset:0;background:#5c29477a;display:grid;place-items:center;padding:18px;z-index:9}.modalbox{width:min(100%,370px);background:#fff7fa;border:2px solid #e99bb5;border-radius:22px;padding:20px;text-align:center;box-shadow:0 6px 0 #b85d7e}.modalbox h2{font:900 25px Georgia,serif;color:#a03d66;margin:0 0 8px}.modalbox p{font-size:13px;line-height:1.5}.bigscore{font-size:42px;font-weight:1000;color:#dc578a;margin:6px}.modal-actions{display:grid;gap:8px;margin-top:12px}.foot{text-align:center;padding:0 12px 14px;color:#a3677e;font-size:9px}
+@media(max-width:370px){.scene-top{grid-template-columns:82px 1fr 94px;gap:5px;padding:7px}.designer-small{height:94px}.bubble{font-size:10px;padding:7px 5px}.reference img{height:58px}.tool{font-size:9px}.tool svg{width:25px;height:25px}.homehero{grid-template-columns:112px 1fr}.designer{height:155px}}
+</style></head>
+<body><main class="app">
+<header class="topbar"><div class="logo">LUD'S STUDIO<small>BROW DESIGN • BEAUTY GAME</small></div><div class="top-actions"><button class="round" id="sound" aria-label="Som">♫</button><button class="round" id="homeBtn" aria-label="Início">⌂</button></div></header>
+<section id="home" class="page">
+ <div class="card homehero"><img class="designer" src="assets/designer-art.jpg" alt="Designer do LUD'S STUDIO"><div><div class="eyebrow-label">SEU ESPAÇO DE BELEZA</div><h1>Realce cada olhar.</h1><p>Receba suas clientes, siga a referência e mostre seu talento no design de sobrancelhas.</p><div style="margin-top:10px;font-size:10px;font-weight:900;color:#bd6483">✦ ATENDIMENTOS • DESAFIOS • RECORDES</div></div></div>
+ <div class="homebuttons"><button class="mainbtn" id="play">COMEÇAR ATENDIMENTO　♡</button><button class="softbtn" id="showRecords">🏆 Recordes</button><button class="softbtn" id="how">♡ Como jogar</button></div>
+ <div class="mini-stats"><div class="mini-stat">MELHOR PONTUAÇÃO<b id="bestHome">0</b></div><div class="mini-stat">CLIENTES ATENDIDAS<b id="servedHome">0</b></div><div class="mini-stat">MÉDIA<b id="avgHome">0</b></div></div>
 </section>
-
-<section id="game" class="screen hidden">
- <div class="topline">
-  <div class="pill">⭐ Pontos<strong id="scoreLive">0</strong></div>
-  <div class="pill">⏱ Tempo<strong id="timer">01:30</strong></div>
-  <button class="pause" id="pause" aria-label="Pausar">Ⅱ</button>
+<section id="game" class="page hidden">
+ <div class="gamehead"><div class="hud"><span class="symbol">★</span><div><small>PONTUAÇÃO</small><b id="score">000</b></div></div><div class="hud"><span class="symbol">◷</span><div><small>TEMPO</small><b id="timer">01:30</b></div></div><button class="pause" id="pause">Ⅱ</button></div>
+ <div class="scene"><div class="scene-bg"></div><div class="scene-top"><img class="designer-small" src="assets/designer-art.jpg" alt="Designer"><div class="bubble" id="dialogue">Vamos deixar suas sobrancelhas lindas!</div><div class="reference"><b>✦ REFERÊNCIA</b><img id="reference" src="assets/brow-reference.jpg" alt="Modelo desejado"></div></div>
+ <div class="client-stage"><div class="client-frame"><img class="client-img" src="assets/client-pixel.jpg" alt="Cliente em atendimento"><canvas class="overlay" id="work" width="520" height="492"></canvas><div class="goal-tag" id="clientName">CLIENTE 01</div></div></div></div>
+ <div class="tooltray">
+ <button class="tool active" data-tool="tweezer"><svg viewBox="0 0 32 32"><path d="M7 4L23 28M25 4L9 28M7 4l5 1M25 4l-5 1"/></svg>PINÇA</button>
+ <button class="tool" data-tool="brush"><svg viewBox="0 0 32 32"><path d="M8 25L23 10M20 7l5-5 5 5-5 5M5 28l3-3M5 20l-3 3M10 22l-3 3M14 18l-3 3"/></svg>ESCOVINHA</button>
+ <button class="tool" data-tool="scissors"><svg viewBox="0 0 32 32"><circle cx="8" cy="23" r="5"/><circle cx="23" cy="23" r="5"/><path d="M12 19L27 4M19 19L5 4M15 15l4 4"/></svg>TESOURA</button>
+ <button class="tool" data-tool="pencil"><svg viewBox="0 0 32 32"><path d="M5 25L22 8l5 5-17 17H5zM19 11l5 5M5 25l5 5"/></svg>LÁPIS</button>
+ <button class="tool" data-tool="wax"><svg viewBox="0 0 32 32"><path d="M6 13h20l-2 15H8zM5 10h22v4H5zM10 7q2-5 5 0t5 0t5 0"/></svg>CERA</button>
  </div>
- <div class="gamegrid">
-  <div class="panel" style="margin:0;padding:9px">
-   <div class="clienttag" id="clientName">CLIENTE 01</div>
-   <h2 style="font-size:14px">Vamos cuidar dessas sobrancelhas!</h2>
-   <p id="clientWish" style="font-size:11px">Quero um arco natural e definido.</p>
-  </div>
-  <div class="refbox"><b style="font-size:11px">✦ REFERÊNCIA</b><img id="reference" alt="Modelo de sobrancelha desejado"><small style="font-size:9px">Copie o formato</small></div>
- </div>
- <div class="facewrap">
-  <canvas id="face" width="360" height="360" aria-label="Área interativa para design de sobrancelhas"></canvas>
- </div>
- <div class="toolrow" aria-label="Ferramentas">
-  <button class="tool active" data-tool="tweezer"><span>🗜️</span>Pinça</button>
-  <button class="tool" data-tool="brush"><span>🪥</span>Escovinha</button>
-  <button class="tool" data-tool="scissors"><span>✂️</span>Tesoura</button>
-  <button class="tool" data-tool="pencil"><span>✏️</span>Lápis</button>
-  <button class="tool" data-tool="wax"><span>🫙</span>Cera</button>
- </div>
- <div class="bottomrow">
-  <div class="precision">🎯 Precisão <b id="precisionText">0%</b><div class="bar"><i id="precisionBar"></i></div></div>
-  <button class="finish" id="finish">✓ Finalizar</button>
- </div>
- <p class="note" id="toolHint">Pinça: toque nos pelos fora do desenho desejado para removê-los.</p>
+ <div class="controls"><div class="accuracy"><div class="accuracy-head"><span>◎ PRECISÃO DO DESIGN</span><b id="precision">0%</b></div><div class="meter"><i id="meter"></i></div></div><button class="finish" id="finish">✓ FINALIZAR</button></div><div class="hint" id="hint">Pinça: toque nos fios para remover os excessos.</div>
 </section>
-
-<section id="recordsScreen" class="screen hidden">
- <div class="panel"><h1>Seus recordes</h1><div id="recordList"></div><button class="secondary" id="backRecords" style="margin-top:12px">Voltar</button></div>
-</section>
-<footer> LUD'S STUDIO • versão de demonstração jogável</footer>
-</div>
-
-<div id="modal" class="modal hidden"><div class="modalcard"><h2 id="modalTitle">Pausa</h2><p id="modalText"></p><div id="modalScore" class="resultnum"></div><div class="buttons" id="modalButtons"></div></div></div>
-
+<section id="records" class="page hidden"><div class="card records"><h2 style="font:900 25px Georgia,serif;margin:0 0 10px">Hall da beleza ✦</h2><div id="recordList"></div><button class="softbtn" id="back" style="margin-top:14px">Voltar ao salão</button></div></section>
+<footer class="foot">LUD'S STUDIO • UM OLHAR DE CADA VEZ</footer>
+</main>
+<div id="modal" class="modal hidden"><div class="modalbox"><h2 id="modalTitle">Pausa</h2><p id="modalText"></p><div id="modalScore" class="bigscore"></div><div id="modalActions" class="modal-actions"></div></div></div>
 <script>
-const $=s=>document.querySelector(s);
-const canvas=$('#face'),ctx=canvas.getContext('2d');
-let tool='tweezer',seconds=90,timerId=null,paused=false,started=false,clientIndex=0,score=0,precision=0,strokes=[],hair=[],browBase=[],history=[];
-const names=['Maya','Bianca','Júlia','Camila','Nina','Isabela'];
-const wishes=['Quero um arco natural e definido.','Prefiro sobrancelhas mais retas e suaves.','Quero preencher pequenas falhas.','Quero um desenho delicado e simétrico.'];
-const targets=[
- {arch:.28,thick:19,tail:70},
- {arch:.12,thick:16,tail:66},
- {arch:.35,thick:22,tail:75},
- {arch:.20,thick:14,tail:62}
-];
-let target=targets[0];
-const hairColors=['#49302b','#392522','#56372e'];
-function makeReference(t){
- const c=document.createElement('canvas');c.width=220;c.height=90;let x=c.getContext('2d');
- x.fillStyle='#d99c87';x.fillRect(0,0,220,90);
- x.fillStyle='#edb59d';x.fillRect(0,0,220,90);
- x.strokeStyle='#3d2825';x.lineWidth=t.thick/1.5;x.lineCap='round';x.beginPath();x.moveTo(25,56);x.quadraticCurveTo(95,10+t.arch*35,190,47);x.stroke();
- for(let i=0;i<75;i++){let px=25+Math.random()*165,py=44-Math.sin((px-25)/165*Math.PI)*22*t.arch+Math.random()*8;x.strokeStyle='#674137';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px+8,py-5);x.stroke()}
- return c.toDataURL();
-}
-function drawFace(){
- const w=360,h=360;ctx.clearRect(0,0,w,h);
- // soft salon towel / face silhouette
- ctx.fillStyle='#f5c4d1';ctx.fillRect(0,0,w,h);
- ctx.fillStyle='#d98d78';ctx.beginPath();ctx.ellipse(180,182,132,165,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#4a2928';ctx.beginPath();ctx.arc(180,95,118,Math.PI,Math.PI*2);ctx.lineTo(298,170);ctx.quadraticCurveTo(275,40,180,50);ctx.quadraticCurveTo(75,50,62,170);ctx.closePath();ctx.fill();
- // hair fringe
- ctx.fillStyle='#51302b';ctx.beginPath();ctx.ellipse(180,84,112,58,0,0,Math.PI*2);ctx.fill();
- // ears
- ctx.fillStyle='#c77d6e';ctx.beginPath();ctx.ellipse(52,192,17,29,0,0,Math.PI*2);ctx.ellipse(308,192,17,29,0,0,Math.PI*2);ctx.fill();
- // closed eyelids and lashes
- ctx.strokeStyle='#392321';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(90,205);ctx.quadraticCurveTo(123,222,151,205);ctx.moveTo(209,205);ctx.quadraticCurveTo(237,222,270,205);ctx.stroke();
- for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(100+i*8,207);ctx.lineTo(94+i*8,197);ctx.moveTo(216+i*8,207);ctx.lineTo(210+i*8,197);ctx.stroke()}
- // nose and lips
- ctx.strokeStyle='#a85d55';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(180,210);ctx.lineTo(174,247);ctx.quadraticCurveTo(180,253,188,247);ctx.stroke();
- ctx.fillStyle='#9f4d52';ctx.beginPath();ctx.ellipse(180,282,28,9,0,0,Math.PI*2);ctx.fill();
- // brows guide baseline
- browBase=[];
- for(let side of [-1,1]){
-   let arr=[];
-   for(let i=0;i<36;i++){let u=i/35;let x=side<0?70+u*100:190+u*100;let arch=target.arch;let y=157 - Math.sin(u*Math.PI)*25*arch + u*12;arr.push({x,y})}
-   browBase.push(arr);
- }
- // target guide dashed
- ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;
- browBase.forEach(arr=>{ctx.beginPath();arr.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()});ctx.restore();
- // eyebrows actual + individual hairs
- ctx.strokeStyle='#4b2d27';ctx.lineWidth=target.thick;ctx.lineCap='round';
- browBase.forEach(arr=>{ctx.beginPath();arr.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()});
- hair.forEach((p,i)=>{if(!p.removed){ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.dx,p.y+p.dy);ctx.stroke()}});
- strokes.forEach(p=>{ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.dx,p.y+p.dy);ctx.stroke()});
- // center guide
-}
-function initHair(){
- hair=[];
- for(let side of [-1,1]){
-  for(let i=0;i<95;i++){
-   let x=side<0?68+Math.random()*106:186+Math.random()*106;
-   let y=143+Math.random()*42;
-   // keep some hair above/below ideal shape
-   hair.push({x,y,dx:2+Math.random()*5,dy:-3+Math.random()*6,size:1+Math.random()*1.5,color:hairColors[Math.floor(Math.random()*hairColors.length)],removed:false});
-  }
- }
- strokes=[];
- drawFace();
-}
-function getPoint(e){
- const r=canvas.getBoundingClientRect();
- return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-}
-function act(e){
- if(!started||paused)return;
- const p=getPoint(e);
- if(p.y<125||p.y>205)return;
- if(tool==='tweezer'){
-  let nearest=null,dist=20;
-  hair.forEach(h=>{let d=Math.hypot(h.x-p.x,h.y-p.y);if(!h.removed&&d<dist){dist=d;nearest=h}});
-  if(nearest)nearest.removed=true;
- } else if(tool==='wax'){
-  hair.forEach(h=>{if(!h.removed&&Math.hypot(h.x-p.x,h.y-p.y)<25)h.removed=true});
- } else if(tool==='scissors'){
-  hair.forEach(h=>{if(!h.removed&&Math.hypot(h.x-p.x,h.y-p.y)<15)h.removed=true});
- } else if(tool==='brush'){
-  hair.forEach(h=>{if(!h.removed&&Math.hypot(h.x-p.x,h.y-p.y)<24){h.y-=1.2;h.dy=-Math.abs(h.dy)}});
- } else if(tool==='pencil'){
-  strokes.push({x:p.x,y:p.y,dx:5,dy:-3,size:2.7,color:'#53332d'});
- }
- drawFace();updatePrecision();
-}
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);act(e)});
-canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0){if(tool==='pencil'||tool==='wax'||tool==='brush')act(e)}});
-function idealHair(h){
- const side=h.x<180?-1:1, start=side<0?70:190, u=Math.max(0,Math.min(1,(h.x-start)/100));
- const centerY=157-Math.sin(u*Math.PI)*25*target.arch+u*12;
- return Math.abs(h.y-centerY)<=target.thick*.62;
-}
-function updatePrecision(){
- const inside=hair.filter(idealHair),outside=hair.filter(h=>!idealHair(h));
- const goodRemoved=outside.filter(h=>h.removed).length;
- const badRemoved=inside.filter(h=>h.removed).length;
- const outsideRate=outside.length?goodRemoved/outside.length:0;
- const keepRate=inside.length?1-badRemoved/inside.length:1;
- const pencilQuality=strokes.length?Math.min(12,strokes.filter(s=>s.y>135&&s.y<190).length*.8):0;
- // A precisão considera a remoção dos fios fora do desenho e a preservação da linha desejada.
- precision=Math.max(0,Math.min(100,Math.round(outsideRate*72+keepRate*28+Math.min(8,pencilQuality)-badRemoved*.18)));
- $('#precisionText').textContent=precision+'%';$('#precisionBar').style.width=precision+'%';
- score=Math.round(precision*7+Math.max(0,seconds)*1.5);
- $('#scoreLive').textContent=score;
-}
-function setTool(t){
- tool=t;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
- const hints={tweezer:'Pinça: toque nos pelos para removê-los.',brush:'Escovinha: arraste para pentear os fios.',scissors:'Tesoura: toque nos fios para apará-los.',pencil:'Lápis: arraste para preencher falhas.',wax:'Cera: toque ou arraste para remover um pequeno grupo de pelos.'};
- $('#toolHint').textContent=hints[t];
-}
-document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-function startGame(){
- clientIndex=Math.floor(Math.random()*names.length);target=targets[Math.floor(Math.random()*targets.length)];
- seconds=90;paused=false;started=true;precision=0;score=0;
- $('#home').classList.add('hidden');$('#recordsScreen').classList.add('hidden');$('#game').classList.remove('hidden');
- $('#clientName').textContent='CLIENTE: '+names[clientIndex].toUpperCase();
- $('#clientWish').textContent=wishes[Math.floor(Math.random()*wishes.length)];
- $('#reference').src=makeReference(target);
- $('#timer').textContent='01:30';$('#scoreLive').textContent='0';$('#precisionText').textContent='0%';$('#precisionBar').style.width='0%';
- initHair();setTool('tweezer');
- clearInterval(timerId);timerId=setInterval(()=>{if(!paused&&started){seconds--;$('#timer').textContent='00:'+String(Math.max(0,seconds)).padStart(2,'0');updatePrecision();if(seconds<=0)finishGame(true)}},1000);
-}
-function showModal(title,text,buttons,sc=''){
- $('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalScore').textContent=sc;
- $('#modalButtons').innerHTML='';buttons.forEach(({label,fn,primary=true})=>{let b=document.createElement('button');b.className=primary?'primary':'secondary';b.textContent=label;b.onclick=fn;$('#modalButtons').appendChild(b)});
- $('#modal').classList.remove('hidden');
-}
-function finishGame(timeout=false){
- if(!started)return;started=false;clearInterval(timerId);
- updatePrecision();
- let final=Math.min(1000,Math.round(precision*7+Math.max(0,seconds)*1.5));
- let rec=JSON.parse(localStorage.getItem('ludsRecords')||'[]');
- rec.unshift({score:final,precision,client:names[clientIndex],date:new Date().toLocaleDateString('pt-BR')});
- rec=rec.slice(0,20);localStorage.setItem('ludsRecords',JSON.stringify(rec));
- showModal(timeout?'Tempo esgotado!':'Atendimento finalizado',timeout?'O tempo terminou. Veja como ficou o resultado.':'Confira sua pontuação e tente superar seu recorde.',[
-  {label:'Próxima cliente',fn:()=>{$('#modal').classList.add('hidden');startGame()}},
-  {label:'Voltar ao salão',primary:false,fn:()=>{$('#modal').classList.add('hidden');$('#game').classList.add('hidden');$('#home').classList.remove('hidden');refreshHome()}}
- ],final+' PONTOS');
-}
-$('#play').onclick=startGame;
-$('#finish').onclick=()=>finishGame(false);
-$('#pause').onclick=()=>{paused=true;showModal('Atendimento pausado','Respire. Sua cliente está esperando.',[{label:'Continuar',fn:()=>{paused=false;$('#modal').classList.add('hidden')}}])};
-$('#how').onclick=()=>showModal('Como jogar','Escolha uma ferramenta e toque ou arraste sobre a sobrancelha da cliente. A pinça e a cera removem pelos, a escovinha penteia, a tesoura apara e o lápis preenche falhas. Compare com a referência e finalize antes do tempo acabar.',[{label:'Entendi',fn:()=>$('#modal').classList.add('hidden')}]);
-$('#records').onclick=()=>{renderRecords();$('#home').classList.add('hidden');$('#recordsScreen').classList.remove('hidden')};
-$('#backRecords').onclick=()=>{$('#recordsScreen').classList.add('hidden');$('#home').classList.remove('hidden')};
-function renderRecords(){
- let r=JSON.parse(localStorage.getItem('ludsRecords')||'[]');$('#recordList').innerHTML=r.length?r.map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #f0c3d1"><span>${i+1}. ${x.client} <small>${x.date}</small></span><b>${x.score} pts</b></div>`).join(''):'<p>Ainda não há atendimentos. Jogue sua primeira partida!</p>';
-}
-function refreshHome(){
- let r=JSON.parse(localStorage.getItem('ludsRecords')||'[]');let scores=r.map(x=>x.score);
- $('#bestHome').textContent=scores.length?Math.max(...scores):0;$('#servedHome').textContent=r.length;$('#avgHome').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
-}
-refreshHome();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+const $=s=>document.querySelector(s),canvas=$('#work'),ctx=canvas.getContext('2d');let tool='tweezer',time=90,clock=null,paused=false,active=false,removed=0,added=0,brushes=0,client=0,precision=0,score=0,marks=[],hair=[];
+const clients=[['MAYA','Quero um arco natural e delicado!'],['BIANCA','Prefiro um desenho mais retinho.'],['JÚLIA','Quero preencher as pequenas falhas.'],['CAMILA','Quero um acabamento bem definido.'],['NINA','Só quero limpar os excessos, por favor!']];
+const tips={tweezer:'Pinça: toque nos fios para remover os excessos.',brush:'Escovinha: arraste sobre os fios para pentear.',scissors:'Tesoura: toque nos fios para aparar.',pencil:'Lápis: arraste para preencher falhas.',wax:'Cera: arraste para remover pequenos grupos de fios.'};
+function setupHair(){hair=[];for(let side=0;side<2;side++){for(let i=0;i<70;i++){let x=(side?286:155)+Math.random()*75,y=174+Math.random()*50;hair.push({x,y,removed:false,dx:2+Math.random()*5,dy:-4+Math.random()*7})}}marks=[];removed=0;added=0;brushes=0;drawOverlay();}
+function drawOverlay(){ctx.clearRect(0,0,520,492);hair.forEach(h=>{if(!h.removed){ctx.strokeStyle='#58352f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(h.x,h.y);ctx.lineTo(h.x+h.dx,h.y+h.dy);ctx.stroke()}});marks.forEach(m=>{ctx.strokeStyle=m.color;ctx.lineWidth=m.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x+m.dx,m.y+m.dy);ctx.stroke()});}
+function update(){let grooming=Math.min(100,removed*.45+added*1.5+brushes*.25);precision=Math.max(0,Math.min(100,Math.round(20+grooming-(removed>60?(removed-60)*.65:0))));score=Math.round(precision*7+Math.max(0,time)*1.4);$('#precision').textContent=precision+'%';$('#meter').style.width=precision+'%';$('#score').textContent=String(score).padStart(3,'0');}
+function point(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*520/r.width,y:(e.clientY-r.top)*492/r.height}}
+function action(e){if(!active||paused)return;let p=point(e);if(p.y<145||p.y>260)return;if(tool==='tweezer'||tool==='scissors'||tool==='wax'){let radius=tool==='wax'?28:tool==='scissors'?13:18;hair.forEach(h=>{if(!h.removed&&Math.hypot(h.x-p.x,h.y-p.y)<radius){h.removed=true;removed++}})}else if(tool==='brush'){hair.forEach(h=>{if(!h.removed&&Math.hypot(h.x-p.x,h.y-p.y)<28){h.y-=1.4;h.dy=-Math.abs(h.dy);brushes++}})}else if(tool==='pencil'){marks.push({x:p.x,y:p.y,dx:5,dy:-2,w:3,color:'#50302b'});added++}drawOverlay();update();}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);action(e)});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0){if(['pencil','brush','wax'].includes(tool))action(e)}});
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));$('#hint').textContent=tips[tool]});
+function screen(id){['home','game','records'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id))}
+function start(){client=Math.floor(Math.random()*clients.length);time=90;paused=false;active=true;$('#clientName').textContent=clients[client][0];$('#dialogue').textContent=clients[client][1];$('#timer').textContent='01:30';$('#reference').src='assets/brow-reference.jpg';screen('game');setupHair();update();clearInterval(clock);clock=setInterval(()=>{if(active&&!paused){time--;$('#timer').textContent='00:'+String(Math.max(0,time)).padStart(2,'0');update();if(time<=0)finish(true)}},1000)}
+function modal(title,txt,buttons,points=''){ $('#modalTitle').textContent=title;$('#modalText').textContent=txt;$('#modalScore').textContent=points;let a=$('#modalActions');a.innerHTML='';buttons.forEach(o=>{let b=document.createElement('button');b.className=o.soft?'softbtn':'mainbtn';b.textContent=o.label;b.onclick=o.fn;a.append(b)});$('#modal').classList.remove('hidden')}
+function finish(timeout=false){if(!active)return;active=false;clearInterval(clock);update();let final=Math.min(1000,Math.round(precision*7+Math.max(0,time)*1.4));let arr=JSON.parse(localStorage.getItem('ludsScores')||'[]');arr.unshift({score:final,precision,client:clients[client][0],date:new Date().toLocaleDateString('pt-BR')});arr=arr.slice(0,20);localStorage.setItem('ludsScores',JSON.stringify(arr));modal(timeout?'Tempo encerrado':'Atendimento concluído',timeout?'O tempo acabou! Veja seu resultado.':'Seu atendimento foi registrado. Que tal tentar uma pontuação maior?', [{label:'Próxima cliente',fn:()=>{$('#modal').classList.add('hidden');start()}},{label:'Voltar ao salão',soft:true,fn:()=>{$('#modal').classList.add('hidden');screen('home');refresh()}}],final+' PONTOS')}
+function refresh(){let r=JSON.parse(localStorage.getItem('ludsScores')||'[]'),s=r.map(x=>x.score);$('#bestHome').textContent=s.length?Math.max(...s):0;$('#servedHome').textContent=r.length;$('#avgHome').textContent=s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0}
+function records(){let r=JSON.parse(localStorage.getItem('ludsScores')||'[]');$('#recordList').innerHTML=r.length?r.map((x,i)=>`<div class="recordline"><span>${i+1}. ${x.client} <small>${x.date}</small></span><b>${x.score} pts</b></div>`).join(''):'<p>Seu primeiro atendimento ainda está esperando!</p>';screen('records')}
+$('#play').onclick=start;$('#finish').onclick=()=>finish(false);$('#pause').onclick=()=>{paused=true;modal('Pausa para respirar','Sua cliente está esperando. Continue quando estiver pronta.',[{label:'Continuar',fn:()=>{$('#modal').classList.add('hidden');paused=false}}])};$('#showRecords').onclick=records;$('#back').onclick=()=>{screen('home');refresh()};$('#homeBtn').onclick=()=>{if(active){paused=true;modal('Sair do atendimento?','Seu atendimento atual será encerrado sem salvar a pontuação.',[{label:'Continuar jogando',fn:()=>{$('#modal').classList.add('hidden');paused=false}},{label:'Sair',soft:true,fn:()=>{$('#modal').classList.add('hidden');active=false;clearInterval(clock);screen('home')}}])}else screen('home')};$('#how').onclick=()=>modal('Como jogar','Escolha uma ferramenta e toque ou arraste sobre as sobrancelhas. A pinça remove fios, a escovinha penteia, a tesoura apara, o lápis preenche e a cera remove pequenos grupos. Compare com a referência e finalize antes do tempo acabar.',[{label:'Entendi',fn:()=>$('#modal').classList.add('hidden')}]);$('#sound').onclick=()=>{$('#sound').textContent=$('#sound').textContent==='♫'?'♪':'♫'};refresh();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

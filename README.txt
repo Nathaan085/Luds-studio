@@ -1,12 +1,10 @@
-LUD'S STUDIO — versão inicial jogável
+LUD'S STUDIO — interface aprimorada / versão jogável
 
-COMO TESTAR:
-1. Abra index.html em um navegador moderno.
-2. Para testar PWA/instalação, publique a pasta inteira em um host HTTPS (GitHub Pages, Netlify ou similar).
-3. Android: abra o link no Chrome e escolha "Instalar app" ou "Adicionar à tela inicial".
-4. iPhone: abra o link no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".
+TESTE LOCAL: abra index.html em um navegador moderno.
+PUBLICAÇÃO: envie o conteúdo desta pasta para um repositório GitHub e ative GitHub Pages (Deploy from a branch / main / root), ou publique no Netlify.
+ANDROID: abra o link HTTPS no Chrome e use Instalar app / Adicionar à tela inicial.
+iPHONE: abra o link HTTPS no Safari > Compartilhar > Adicionar à Tela de Início.
 
-IMPORTANTE:
-- O jogo salva recordes localmente no navegador (localStorage).
-- Esta é uma primeira versão funcional de mecânicas e interface. A comparação de sobrancelhas é uma pontuação demonstrativa baseada nas ações do jogador; uma avaliação visual precisa e calibrada exige arte final por camadas e um algoritmo de comparação mais avançado.
-- Mantenha todos os arquivos e a pasta assets juntos ao publicar.
+Inclui layout mobile vertical, personagem e arte pixelada, tela inicial, atendimento, ferramentas touch, cronômetro, pontuação e recordes em localStorage.
+
+NOTA DE JOGABILIDADE: esta versão é uma demonstração funcional da interface e das interações touch. As ações alteram camadas de fios sobre a ilustração; a pontuação ainda é heurística e não representa uma comparação profissional de imagem com a referência. A arte de cliente e designer é baseada no conceito visual aprovado.
