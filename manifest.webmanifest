@@ -1,0 +1,17 @@
+{
+  "name": "LUD'S STUDIO — Brow Design Game",
+  "short_name": "LUD'S STUDIO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbe4eb",
+  "theme_color": "#f7b5ca",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
